@@ -12,10 +12,14 @@ dotenv.config();
 const app = express();
 
 // Middleware
-app.use(cors({
-    origin: "http://localhost:5173"
-}));
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL
+].filter(Boolean);
 
+app.use(cors({
+  origin: allowedOrigins
+}));
 app.use(express.json());
 
 // Home route
